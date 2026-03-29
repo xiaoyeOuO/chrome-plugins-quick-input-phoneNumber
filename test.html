@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手机号自动填充插件 - 测试页面</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .test-section {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    .status-expected {
+      background: #e8f5e9;
+      color: #4caf50;
+    }
+
+    .status-not-expected {
+      background: #ffebee;
+      color: #f44336;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .test-result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .test-result.show {
+      display: block;
+    }
+
+    .test-result.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+    }
+
+    .test-result.error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ffcdd2;
+    }
+
+    .test-result.info {
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1px solid #bbdefb;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .feature-icon {
+      font-size: 24px;
+    }
+
+    .feature-content h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .feature-content p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e0e0e0;
+      margin: 24px 0;
+    }
+
+    .code-block {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #333;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .test-section {
+        padding: 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 页面标题 -->
+    <div class="header">
+      <h1>📱 手机号自动填充插件测试</h1>
+      <p>测试扩展程序的各种功能和场景</p>
+    </div>
+
+    <!-- 测试说明 -->
+    <div class="test-section">
+      <div class="section-title">
+        🧪 测试说明
+        <span class="status-badge status-expected">预期可识别</span>
+      </div>
+      <div class="section-desc">本页面包含各种类型的输入框，用于测试插件的手机号识别和自动填充功能。</div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">✅</div>
+          <div class="feature-content">
+            <h4>预期可识别</h4>
+            <p>包含手机、电话等关键词的输入框，点击应显示下拉菜单</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">❌</div>
+          <div class="feature-content">
+            <h4>预期不可识别</h4>
+            <p>不包含手机相关关键词的输入框，不应显示下拉菜单</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎯</div>
+          <div class="feature-content">
+            <h4>测试方法</h4>
+            <p>点击各输入框，观察是否显示手机号下拉菜单</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 基础测试 -->
+    <div class="test-section">
+      <div class="section-title">
+        1️⃣ 基础识别测试
+        <span class="status-badge status-expected">应识别</span>
+      </div>
+      <div class="section-desc">测试常见的手机号输入框类型</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="phone1">手机号</label>
+          <input type="text" id="phone1" name="phone" placeholder="请输入手机号">
+          <div class="hint">name="phone" - 应识别</div>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile1">手机号码</label>
+          <input type="text" id="mobile1" name="mobile" placeholder="11位手机号">
+          <div class="hint">name="mobile" - 应识别</div>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">电话号码</label>
+          <input type="text" id="phoneNumber" placeholder="请输入电话号码">
+          <div class="hint">placeholder包含"电话"</div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactPhone">联系电话</label>
+          <input type="text" id="contactPhone" class="phone-input" placeholder="联系方式">
+          <div class="hint">label包含"联系"+class="phone-input"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 英文关键词测试 -->
+    <div class="test-section">
+      <div class="section-title">
+        2️⃣ 英文关键词测试
+        <span class="status-badge status-expected">应识别</span>
+      </div>
+      <div class="section-desc">测试英文页面或英文属性的手机号输入框</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="phoneEn">Phone Number</label>
+          <input type="text" id="phoneEn" name="phone" placeholder="Enter phone number">
+          <div class="hint">name="phone"</div>
+        </div>
+
+        <div class="form-group">
+          <label for="mobileEn">Mobile</label>
+          <input type="text" id="mobileEn" name="mobile_number" placeholder="Mobile number">
+          <div class="hint">name="mobile_number"</div>
+        </div>
+
+        <div class="form-group">
+          <label for="cellEn">Cell Phone</label>
+          <input type="text" id="cellEn" name="cellphone" placeholder="Cell phone number">
+          <div class="hint">name="cellphone"</div>
+        </div>
+
+        <div class="form-group">
+          <label for="telEn">Telephone</label>
+          <input type="text" id="telEn" name="tel" placeholder="Tel number">
+          <div class="hint">name="tel"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 特殊场景测试 -->
+    <div class="test-section">
+      <div class="section-title">
+        3️⃣ 特殊场景测试
+        <span class="status-badge status-expected">应识别</span>
+      </div>
+      <div class="section-desc">测试特殊属性和组合场景，包括placeholder和input值包含手机号的情况</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="autocompletePhone">自动完成测试</label>
+          <input type="text" id="autocompletePhone" autocomplete="tel" placeholder="autocomplete="tel"">
+          <div class="hint">autocomplete="tel" - 应识别</div>
+        </div>
+
+        <div class="form-group">
+          <label for="placeholderPhone">占位符包含手机号</label>
+          <input type="text" id="placeholderPhone" placeholder="示例：13800138000">
+          <div class="hint">placeholder包含11位手机号 - 应识别</div>
+        </div>
+
+        <div class="form-group">
+          <label for="valuePhone">输入值包含手机号</label>
+          <input type="text" id="valuePhone" value="13912345678" placeholder="输入框已有手机号">
+          <div class="hint">input.value包含11位手机号 - 应识别</div>
+        </div>
+
+        <div class="form-group">
+          <label for="combinedPhone">组合属性测试</label>
+          <input type="text" id="combinedPhone" name="user_phone_mobile" class="form-control phone-field" placeholder="请输入手机号码">
+          <div class="hint">name包含phone+mobile - 应识别</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 排除测试 -->
+    <div class="test-section">
+      <div class="section-title">
+        4️⃣ 排除测试
+        <span class="status-badge status-not-expected">不应识别</span>
+      </div>
+      <div class="section-desc">测试应被排除的非手机号输入框（座机、传真等）</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="landline">固定电话</label>
+          <input type="text" id="landline" name="landline" placeholder="区号-电话号码">
+          <div class="hint">name="landline" - 应被排除</div>
+        </div>
+
+        <div class="form-group">
+          <label for="fax">传真号码</label>
+          <input type="text" id="fax" name="fax" placeholder="传真号">
+          <div class="hint">name="fax" - 应被排除</div>
+        </div>
+
+        <div class="form-group">
+          <label for="homePhone">家庭电话</label>
+          <input type="text" id="homePhone" name="home_phone" placeholder="家庭座机">
+          <div class="hint">name="home_phone" - 应被排除</div>
+        </div>
+
+        <div class="form-group">
+          <label for="workPhone">工作电话</label>
+          <input type="text" id="workPhone" name="work_phone" placeholder="办公室电话">
+          <div class="hint">name="work_phone" - 应被排除</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 非手机号输入框测试 -->
+    <div class="test-section">
+      <div class="section-title">
+        5️⃣ 非手机号输入框测试
+        <span class="status-badge status-not-expected">不应识别</span>
+      </div>
+      <div class="section-desc">测试其他类型的输入框，确保不会误识别</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="username">用户名</label>
+          <input type="text" id="username" name="username" placeholder="请输入用户名">
+          <div class="hint">普通文本输入</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">邮箱地址</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com">
+          <div class="hint">type="email"</div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" name="password" placeholder="请输入密码">
+          <div class="hint">type="password"</div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">地址</label>
+          <input type="text" id="address" name="address" placeholder="请输入地址">
+          <div class="hint">普通地址输入</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 完整表单测试 -->
+    <div class="test-section">
+      <div class="section-title">
+        6️⃣ 完整表单测试
+        <span class="status-badge status-expected">混合场景</span>
+      </div>
+      <div class="section-desc">模拟真实注册/登录表单场景</div>
+
+      <form id="testForm" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="regUsername">用户名 *</label>
+            <input type="text" id="regUsername" name="username" placeholder="设置用户名" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">邮箱 *</label>
+            <input type="email" id="regEmail" name="email" placeholder="your@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">手机号码 *</label>
+            <input type="text" id="regPhone" name="phone" placeholder="11位手机号" required>
+            <div class="hint">✅ 应识别为手机号输入框（通过name="phone"）</div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">密码 *</label>
+            <input type="password" id="regPassword" name="password" placeholder="设置密码" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="regAddress">详细地址</label>
+            <input type="text" id="regAddress" name="address" placeholder="请输入详细地址">
+          </div>
+
+          <div class="form-group">
+            <label for="emergencyContact">紧急联系人电话</label>
+            <input type="text" id="emergencyContact" name="emergency_phone" placeholder="紧急联系人手机号">
+            <div class="hint">✅ 应识别为手机号输入框</div>
+          </div>
+
+          <div class="form-group">
+            <label for="companyPhone">公司座机</label>
+            <input type="text" id="companyPhone" name="company_landline" placeholder="公司固定电话">
+            <div class="hint">❌ 应被排除（座机）</div>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="btn btn-primary" onclick="testFill()">🧪 测试自动填充</button>
+          <button type="button" class="btn btn-secondary" onclick="clearForm()">🔄 清空表单</button>
+          <button type="button" class="btn btn-secondary" onclick="showTestResult()">📊 显示测试结果</button>
+        </div>
+
+        <div id="testResult" class="test-result"></div>
+      </form>
+    </div>
+
+    <!-- 动态加载测试 -->
+    <div class="test-section">
+      <div class="section-title">
+        7️⃣ 动态加载测试
+        <span class="status-badge status-expected">应识别</span>
+      </div>
+      <div class="section-desc">测试动态添加的输入框是否能被正确识别</div>
+
+      <div id="dynamicContainer">
+        <p style="color: #666; margin-bottom: 16px;">点击按钮动态添加手机号输入框：</p>
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn btn-primary" onclick="addDynamicInput()">➕ 添加手机号输入框</button>
+        <button type="button" class="btn btn-secondary" onclick="clearDynamicInputs()">🗑️ 清空动态输入框</button>
+      </div>
+    </div>
+
+    <!-- 测试总结 -->
+    <div class="test-section">
+      <div class="section-title">
+        📋 测试总结
+      </div>
+      <div class="section-desc">根据测试结果，检查以下功能是否正常：</div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">1️⃣</div>
+          <div class="feature-content">
+            <h4>基础识别</h4>
+            <p>点击"手机号"、"联系电话"等输入框，应显示下拉菜单</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">2️⃣</div>
+          <div class="feature-content">
+            <h4>英文识别</h4>
+            <p>英文关键词（phone、mobile）应被正确识别</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">3️⃣</div>
+          <div class="feature-content">
+            <h4>排除功能</h4>
+            <p>座机、传真等输入框不应显示下拉菜单</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">4️⃣</div>
+          <div class="feature-content">
+            <h4>自动填充</h4>
+            <p>选择手机号后应正确填入输入框</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">5️⃣</div>
+          <div class="feature-content">
+            <h4>动态识别</h4>
+            <p>动态添加的输入框也应被识别</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">6️⃣</div>
+          <div class="feature-content">
+            <h4>界面样式</h4>
+            <p>下拉菜单显示正常，样式美观</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="code-block">
+测试通过标准：
+✅ 所有标记"应识别"的输入框点击后显示下拉菜单
+✅ 所有标记"不应识别"的输入框点击后不显示下拉菜单
+✅ 从下拉菜单选择手机号后能正确填充
+✅ 动态添加的输入框也能被识别
+✅ 下拉菜单样式正常，无错位或显示问题
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 测试自动填充
+    function testFill() {
+      // 触发扩展的填充功能
+      window.dispatchEvent(new CustomEvent('phoneFill:trigger'));
+      showResult('已触发自动填充功能，请查看页面中的手机号输入框是否显示下拉菜单', 'info');
+    }
+
+    // 清空表单
+    function clearForm() {
+      document.getElementById('testForm').reset();
+      hideResult();
+    }
+
+    // 显示测试结果
+    function showTestResult() {
+      const inputs = document.querySelectorAll('input');
+      let phoneInputs = 0;
+      let nonPhoneInputs = 0;
+
+      inputs.forEach(input => {
+        if (input.dataset.phoneFill === 'true') {
+          phoneInputs++;
+        } else {
+          nonPhoneInputs++;
+        }
+      });
+
+      const message = `页面统计：\n` +
+        `- 总输入框数量：${inputs.length}\n` +
+        `- 识别的手机号输入框：${phoneInputs}\n` +
+        `- 其他输入框：${nonPhoneInputs}\n\n` +
+        `请检查识别的数量是否符合预期`;
+
+      showResult(message, 'success');
+    }
+
+    // 添加动态输入框
+    let dynamicCount = 0;
+    function addDynamicInput() {
+      dynamicCount++;
+      const container = document.getElementById('dynamicContainer');
+      const div = document.createElement('div');
+      div.className = 'form-group';
+      div.style.marginTop = '12px';
+      div.innerHTML = `
+        <label for="dynamicPhone${dynamicCount}">动态手机号 ${dynamicCount}</label>
+        <input type="text" id="dynamicPhone${dynamicCount}" name="dynamic_phone_${dynamicCount}" placeholder="动态添加的手机号输入框 ${dynamicCount}">
+        <div class="hint">动态添加的输入框 - 应被识别</div>
+      `;
+      container.appendChild(div);
+
+      // 触发扩展重新扫描
+      setTimeout(() => {
+        showResult(`已添加动态输入框 #${dynamicCount}，扩展应自动识别`, 'success');
+      }, 500);
+    }
+
+    // 清空动态输入框
+    function clearDynamicInputs() {
+      const container = document.getElementById('dynamicContainer');
+      const groups = container.querySelectorAll('.form-group:not(:first-child)');
+      groups.forEach(g => g.remove());
+      dynamicCount = 0;
+      showResult('已清空所有动态输入框', 'info');
+    }
+
+    // 显示结果
+    function showResult(message, type) {
+      const result = document.getElementById('testResult');
+      result.textContent = message;
+      result.className = `test-result ${type} show`;
+    }
+
+    // 隐藏结果
+    function hideResult() {
+      const result = document.getElementById('testResult');
+      result.classList.remove('show');
+    }
+
+    // 页面加载完成后的初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('📱 手机号自动填充插件测试页面已加载');
+      console.log('请安装扩展后测试各项功能');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* 下拉菜单样式 */
+.phone-fill-dropdown {
+  position: absolute;
+  z-index: 2147483647 !important;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 240px;
+  max-width: 320px;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.phone-fill-dropdown.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.phone-fill-dropdown-header {
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phone-fill-dropdown-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.phone-fill-dropdown-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.phone-fill-dropdown-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.phone-fill-dropdown-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.phone-fill-dropdown-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.phone-fill-dropdown-item {
+  padding: 14px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+}
+
+.phone-fill-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.phone-fill-dropdown-item:hover {
+  background: #f5f7ff;
+}
+
+.phone-fill-dropdown-item:active {
+  background: #e8ecff;
+}
+
+.phone-fill-number {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+.phone-fill-label {
+  font-size: 12px;
+  color: #888;
+}
+
+.phone-fill-dropdown-footer {
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.phone-fill-dropdown-footer:hover {
+  background: #e9ecef;
+  color: #333;
+}
+
+/* 通知样式 */
+.phone-fill-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  z-index: 2147483647 !important;
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.phone-fill-notification.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.phone-fill-notification-success {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.phone-fill-notification-error {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+.phone-fill-notification-warning {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+}
+
+.phone-fill-notification-info {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+}
+
+/* 确保下拉菜单在iframe中也能正常显示 */
+.phone-fill-dropdown {
+  isolation: isolate;
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+  .phone-fill-dropdown {
+    max-width: calc(100vw - 32px);
+    left: 16px !important;
+    right: 16px !important;
+  }
+
+  .phone-fill-notification {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 20px;
+    transform: translateY(100px);
+  }
+
+  .phone-fill-notification.show {
+    transform: translateY(0);
+  }
+}

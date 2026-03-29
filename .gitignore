@@ -1,0 +1,36 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE文件
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# 构建输出
+dist/
+build/
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+
+# 测试覆盖率
+coverage/
+.nyc_output/
